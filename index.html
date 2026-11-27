@@ -230,6 +230,10 @@ h2.sec,.nm,.recep h2,.close h2,.recep .big,.close .fam{color:#f6dc8a;text-shadow
 @keyframes fblink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.86)}}
 .tapf .rg{position:absolute;inset:0;border-radius:50%;border:2px solid #ffe08a;opacity:0;animation:ripple 1.6s ease-out infinite}
 .tapf .r2{animation-delay:.8s}
+.cd .snd{position:absolute;top:12px;right:12px;display:none;align-items:flex-end;gap:2px;height:22px;padding:5px 8px;border-radius:12px;background:rgba(7,40,31,.62);border:1px solid rgba(240,217,138,.65)}
+.cd.songon .snd{display:flex}
+.cd .snd i{display:block;width:3px;height:12px;background:#ffe9a6;animation:eq .9s ease-in-out infinite}
+.cd .snd i:nth-child(2){animation-delay:.2s}.cd .snd i:nth-child(3){animation-delay:.4s}
 /* "Weds" on its own centred line between the two names */
 .wd{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:.7em;line-height:1.5;letter-spacing:.04em;text-transform:none;color:var(--gold);text-shadow:none}
 .paper .wd{color:#b8892b}
@@ -262,7 +266,10 @@ h2.sec,.nm,.recep h2,.close h2,.recep .big,.close .fam{color:#f6dc8a;text-shadow
 /* =====================================================================
    EDIT THIS BLOCK ONLY — everything below builds from these details.
    Photos: put files in a "photos" folder and list them here.
-   Song: put song.mp3 next to index.html (or leave music:"" and set youtube).
+   Main song: put song.mp3 next to index.html - it starts when the guest taps "Open" (or leave music:"" and set youtube).
+   Card songs: put the files in a "songs" folder and add  song:'songs/name.mp3'  to a function below.
+   In "Wedding Festivities" the main song fades out and each card plays its own song as the guest swipes;
+   the main song returns when they scroll away. A card without a song falls back to the main song.
    ===================================================================== */
 const CONFIG = {
   lang: 'en',                        // 'en' | 'hi' | 'hinglish'
@@ -375,7 +382,7 @@ function medal(size){return `<svg class="medal" style="--ms:${size}px" viewBox="
 const orn='<svg class="orn" viewBox="0 0 120 10"><path d="M0 5H48M72 5H120" stroke="#c9a24b" stroke-width="1"/><path d="M60 0l5 5-5 5-5-5z" fill="#c9a24b"/></svg>';
 const photos=C.photos;
 const fnCards=C.functions.map(f=>`<div class="cd" style="background:linear-gradient(160deg,${f.colors[0]},${f.colors[1]})">
-  <div class="scene"><b>${f.scene[0]}</b><b>${f.scene[1]}</b><span class="ico">${f.icon}</span></div>
+  <div class="scene"><b>${f.scene[0]}</b><b>${f.scene[1]}</b><span class="ico">${f.icon}</span>${f.song?'<span class="snd" aria-hidden="true"><i></i><i></i><i></i></span>':''}</div>
   <div class="info"><h3>${f.name}</h3><div class="dt">${f.date} · ${f.time}</div>${f.place?`<div class="pl">${f.place}</div>`:''}
   ${f.dress?`<div class="dress"><span class="sw" style="background:${f.swatch}"></span>${t('dress')}: ${f.dress}</div>`:''}</div></div>`);
 const phs=['#d98ca0','#c9a24b','#8f5a7a','#e0a58f','#b36b7b'];
@@ -612,15 +619,15 @@ function typeIn(el,txt,step){
 function playNames(){const d=typeIn($('#nB'),C.bride,85);setTimeout(()=>typeIn($('#nG'),C.groom,85),d+250)}
 
 /* ---------------- carousel ---------------- */
-function carousel(el,dotsEl,cards){
+function carousel(el,dotsEl,cards,onChange){
   el.innerHTML=cards.join('');const els=[...el.children],n=els.length;let idx=0;
   dotsEl.innerHTML=els.map(()=>'<i></i>').join('');const dots=[...dotsEl.children];
   function layout(){els.forEach((c,i)=>{
     let d=i-idx;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d);
     c.style.transform=`translateX(${d*58}%) translateZ(${-a*140}px) rotateY(${-d*26}deg) scale(${a?.88:1})`;
-    c.style.opacity=a>1.5?0:(a?.78:1);c.style.zIndex=10-a;c.classList.toggle('side',a>0);c.style.pointerEvents=a?'none':'auto';
+    c.style.opacity=a>1.5?0:(a?.78:1);c.style.zIndex=10-a;c.classList.toggle('side',a>0);c.classList.toggle('active',a===0);c.style.pointerEvents=a?'none':'auto';
   });dots.forEach((d,i)=>d.classList.toggle('on',i===idx))}
-  const go=s=>{idx=(idx+s+n)%n;layout()};
+  const go=s=>{idx=(idx+s+n)%n;layout();if(onChange)onChange(idx)};
   let sx=null;
   el.addEventListener('pointerdown',e=>{sx=e.clientX});
   const end=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>35)go(dx<0?1:-1)};
@@ -628,8 +635,42 @@ function carousel(el,dotsEl,cards){
   el.addEventListener('click',e=>{const r=el.getBoundingClientRect();if(sx!=null)return;});
   layout();return{go,get idx(){return idx}};
 }
-const car1=carousel($('#car1'),$('#dots1'),fnCards);
+
+const car1=carousel($('#car1'),$('#dots1'),fnCards,i=>cardSong(i));
 const car2=carousel($('#car2'),$('#dots2'),photoCards);
+
+/* ---------------- Wedding Festivities: every card has its own song ----------------
+   Opening: the main song (CONFIG.music) starts when the guest taps the cover.
+   Festivities: while that section is on screen the main song fades out and the song of the
+   card in front plays; swiping to another card crossfades to that card's song.
+   Leaving the section: the card song fades out and the main song comes back.
+   Add  song:'songs/xyz.mp3'  to a function in CONFIG to switch this on for that card.        */
+const hasCardSongs=C.functions.some(f=>f.song);
+const fa=new Audio();fa.loop=true;fa.preload='none';fa.volume=0;
+let faIdx=-1,faFade=null,festView=false,allMuted=false,bgWas=false;
+const faTo=(v,ms,done)=>{clearInterval(faFade);const s=fa.volume,t0=performance.now();faFade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);fa.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k>=1){clearInterval(faFade);if(done)done()}},40)};
+function songBadges(on){document.querySelectorAll('#car1 .cd').forEach((c,k)=>c.classList.toggle('songon',on===k))}
+function bgPause(){if(typeof au!=='undefined'&&au&&!au.paused){bgWas=true;fadeTo(0,500)}}
+function bgResume(){if(bgWas&&!allMuted&&typeof au!=='undefined'&&au){bgWas=false;au.play().then(()=>fadeTo(.5,900)).catch(()=>{})}}
+function faStop(){faIdx=-1;songBadges(-1);if(!fa.paused)faTo(0,450,()=>fa.pause());bgResume()}
+function cardSong(i){
+  if(!hasCardSongs||!festView||allMuted)return;
+  const src=C.functions[i]&&C.functions[i].song;
+  if(!src){faStop();return}
+  if(faIdx===i&&!fa.paused)return;
+  faIdx=i;bgPause();songBadges(i);
+  const begin=()=>{fa.src=src;fa.currentTime=0;const p=fa.play();if(p&&p.then)p.then(()=>faTo(.7,900)).catch(()=>{songBadges(-1)})};
+  if(!fa.paused)faTo(0,300,begin);else begin();
+}
+fa.addEventListener('error',()=>{if(faIdx>=0){songBadges(-1);faIdx=-1;bgResume()}});
+function unlockCardSongs(){            /* iPhones only let an audio element play later if it was started once by a tap */
+  if(!hasCardSongs)return;
+  try{fa.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';fa.volume=0;const p=fa.play();if(p&&p.then)p.then(()=>fa.pause()).catch(()=>{})}catch(e){}
+}
+if(hasCardSongs){
+  new IntersectionObserver(en=>{const v=en[0].isIntersecting;if(v===festView)return;festView=v;if(v)cardSong(car1.idx);else faStop()},{threshold:.55}).observe($('#s3'));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!fa.paused)fa.pause()}else if(festView&&!allMuted&&faIdx>=0){fa.play().catch(()=>{})}});
+}
 
 /* ---------------- save the date: pull tassel ---------------- */
 (function(){
@@ -679,13 +720,20 @@ document.querySelectorAll('section').forEach(e=>offIO.observe(e));
 
 /* ---------------- music ---------------- */
 const mbtn=$('#music'),ml=$('#mlabel');let au=null,playing=false,fadeT;
-if(C.music){au=new Audio();au.loop=true;au.preload='auto';au.src=C.music;au.volume=0;au.addEventListener('error',()=>{au=null;mbtn.style.display='';if(!C.youtube)mbtn.remove()})}
+if(C.music){au=new Audio();au.loop=true;au.preload='auto';au.src=C.music;au.volume=0;au.addEventListener('error',()=>{au=null;mbtn.style.display='';if(!C.youtube&&!hasCardSongs)mbtn.remove()})}
 if(au){mbtn.classList.add('eq');ml.textContent=''}
 else if(C.youtube){mbtn.style.padding='0 16px';mbtn.innerHTML=`🎵 ${t('song')}`}
+else if(hasCardSongs){mbtn.classList.add('eq');ml.textContent=''}
 else mbtn.remove();
 function fadeTo(v,ms){clearInterval(fadeT);const s=au.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);au.volume=s+(v-s)*k;if(k>=1){clearInterval(fadeT);if(v===0)au.pause()}},60)}
 function startMusic(){if(!au)return;au.play().then(()=>{playing=true;mbtn.classList.add('eq');fadeTo(.5,3500)}).catch(()=>{})}
 mbtn.onclick=()=>{
+  if(hasCardSongs){
+    allMuted=!allMuted;mbtn.classList.toggle('eq',!allMuted);
+    if(allMuted){if(au&&!au.paused){bgWas=true;fadeTo(0,300)}if(!fa.paused)faTo(0,300,()=>fa.pause());songBadges(-1)}
+    else if(festView){cardSong(car1.idx)}else{bgWas=true;bgResume()}
+    return;
+  }
   if(!au){if(C.youtube)window.open(C.youtube,'_blank','noopener');return}
   if(playing){playing=false;mbtn.classList.remove('eq');fadeTo(0,500)}else{au.play().then(()=>{playing=true;mbtn.classList.add('eq');fadeTo(.5,800)}).catch(()=>{})}
 };
@@ -703,7 +751,7 @@ wait(Promise.all([...imgs,fonts,audio]),9000).then(()=>{
 let opened=false;
 $('#stage').addEventListener('click',()=>{
   if(opened||!ready)return;opened=true;
-  const st=$('#stage');st.classList.add('open');startMusic();fx.rain(40);
+  const st=$('#stage');st.classList.add('open');startMusic();unlockCardSongs();fx.rain(40);
   setTimeout(()=>{document.body.classList.add('opened');scrollTo(0,0)},800);
   setTimeout(playNames,1700);
   setTimeout(()=>st.remove(),2700);
