@@ -230,6 +230,10 @@ h2.sec,.nm,.recep h2,.close h2,.recep .big,.close .fam{color:#f6dc8a;text-shadow
 @keyframes fblink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.86)}}
 .tapf .rg{position:absolute;inset:0;border-radius:50%;border:2px solid #ffe08a;opacity:0;animation:ripple 1.6s ease-out infinite}
 .tapf .r2{animation-delay:.8s}
+/* "Weds" on its own centred line between the two names */
+.wd{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:.7em;line-height:1.5;letter-spacing:.04em;text-transform:none;color:var(--gold);text-shadow:none}
+.paper .wd{color:#b8892b}
+.recep .wd{font-size:1.5em;letter-spacing:.02em;color:var(--gold2)}
 
 </style>
 </head>
@@ -409,7 +413,7 @@ $('#main').innerHTML=`
       <div class="serif pg3d" style="font-size:24px">${new Date(C.dateISO).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</div>
       <p style="font-size:13px;margin:10px 0 2px">${C.dateText.split(',')[0]}</p>
       <p style="font-size:12.5px;margin:0;opacity:.8">${t('pheras')} ${C.pherasTime}</p>
-      <div class="serif pg3d" style="margin-top:14px;font-size:21px;line-height:1.35">${C.bride}<br><span style="font-size:.8em">&amp;</span> ${C.groom}</div>
+      <div class="serif pg3d" style="margin-top:14px;font-size:21px;line-height:1.35">${C.bride}<span class="wd">${t('weds')}</span>${C.groom}</div>
     </div></div>
     <div class="tassel hint" id="tassel"><i class="cord"></i><i class="knot"></i><i class="fringe"></i><span class="finger" id="finger">👆</span></div>
     <div class="pulltip" id="pulltip"><span class="chev"><i></i><i></i><i></i></span><b>${t('pulldown')}</b></div>
@@ -433,7 +437,7 @@ $('#main').innerHTML=`
   <div class="recep rv" id="recep">
     ${sparks}
     <img class="fl f1" src="${ROSES[0]}" alt=""><img class="fl f2" src="${ROSES[2]}" alt="">
-    <div class="eyebrow" style="color:var(--gold2);line-height:1.8">${C.bride}<br>&amp; ${C.groom}</div>
+    <div class="eyebrow" style="color:var(--gold2);line-height:1.8">${C.bride}<span class="wd">${t('weds')}</span>${C.groom}</div>
     <h2 class="serif">${t('recep')}</h2>${orn}
     <p class="big">${C.reception.date}</p><p>${C.reception.time}</p>
     <p>${C.reception.place}</p>${C.reception.dress?`<p style="opacity:.85">${t('dress')}: ${C.reception.dress}</p>`:''}
@@ -462,7 +466,7 @@ $('#main').innerHTML=`
   <h2 class="serif rv">${t('cant')}</h2>${orn}
   <p class="wish rv">${C.closingLine}</p>
   <p class="wsub rv">${C.closingSub}</p>
-  <p class="serif fam rv">${C.bride}<br><span style="font-size:.8em">&amp;</span> ${C.groom}</p>
+  <p class="serif fam rv">${C.bride}<span class="wd">${t('weds')}</span>${C.groom}</p>
 </section>`;
 
 /* photo #1 as blurred cover background */
