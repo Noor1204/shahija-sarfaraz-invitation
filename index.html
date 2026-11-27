@@ -239,6 +239,37 @@ h2.sec,.nm,.recep h2,.close h2,.recep .big,.close .fam{color:#f6dc8a;text-shadow
 .paper .wd{color:#b8892b}
 .recep .wd{font-size:1.5em;letter-spacing:.02em;color:var(--gold2)}
 
+/* animated cartoon scenes on the festivity cards */
+.cd .scene.art{display:block}
+.cd .scene.art svg{display:block;width:100%;height:84%}
+.cd .scene.art svg *{transform-box:fill-box}
+.aa-flame{transform-origin:50% 100%;animation:aflame 1.1s ease-in-out infinite alternate}
+@keyframes aflame{from{transform:scale(1,1) skewX(-3deg)}to{transform:scale(.86,1.16) skewX(3deg)}}
+.aa-glow{transform-origin:50% 50%;animation:aglow 2.4s ease-in-out infinite}
+@keyframes aglow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.aa-tw{transform-origin:50% 50%;animation:atw 2s ease-in-out infinite}
+@keyframes atw{0%,100%{opacity:.25;transform:scale(.55)}50%{opacity:1;transform:scale(1.15)}}
+.aa-float{animation:afloat 3.2s ease-in-out infinite}
+@keyframes afloat{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-9px)}}
+.aa-fall{animation:afall 4.2s linear infinite;opacity:0}
+@keyframes afall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.95}85%{opacity:.8}100%{transform:translateY(190px) rotate(240deg);opacity:0}}
+.aa-note{animation:anote 3.2s ease-out infinite;opacity:0}
+@keyframes anote{0%{transform:translateY(8px) scale(.7);opacity:0}15%{opacity:1}100%{transform:translateY(-62px) scale(1.05);opacity:0}}
+.aa-flap{transform-origin:100% 100%;animation:aflap .42s ease-in-out infinite alternate}
+@keyframes aflap{from{transform:scaleY(1)}to{transform:scaleY(.4)}}
+.aa-wl{transform-origin:100% 50%;animation:awing .38s ease-in-out infinite alternate}
+.aa-wr{transform-origin:0% 50%;animation:awing .38s ease-in-out infinite alternate}
+@keyframes awing{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+.aa-draw{stroke-dasharray:140;stroke-dashoffset:140;animation:adraw 4s ease-in-out infinite}
+@keyframes adraw{0%{stroke-dashoffset:140}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-140}}
+.aa-bounce{animation:abounce 1.7s ease-in-out infinite}
+@keyframes abounce{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-16px) rotate(-3deg)}}
+.aa-pulse{transform-origin:50% 100%;animation:apulse 1.1s ease-in-out infinite}
+@keyframes apulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.aa-sway{transform-origin:50% 0%;animation:asway 3.4s ease-in-out infinite}
+@keyframes asway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.aa-fly{animation:afly 9s linear infinite;opacity:0}
+@keyframes afly{0%{transform:translate(-30px,6px);opacity:0}8%{opacity:1}50%{transform:translate(150px,-12px)}92%{opacity:1}100%{transform:translate(330px,4px);opacity:0}}
 </style>
 </head>
 <body>
@@ -303,11 +334,11 @@ const CONFIG = {
   ],
   functions: [
     // dress: '' hides the dress-code row. place: '' hides the place row.
-    {name:'Bane Bethai',          date:'Sun, 3 Jan 2027', time:'7:00 PM',  place:'',               dress:'', swatch:'#c9a24b', colors:['#f6ecd0','#d8b968'], icon:'🪔', scene:['🪔','🌸']},
-    {name:'Haldi / Mehndi',       date:'Mon, 4 Jan 2027', time:'12:00 PM', place:'Balaji Resorts', dress:'Lavender', swatch:'#b9a3e3', colors:['#e6dcf7','#a78bd6'], icon:'🌿', scene:['🌼','🤲']},
-    {name:'Mayra',                date:'Mon, 4 Jan 2027', time:'3:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#c9a24b', colors:['#f3e3c4','#caa46a'], icon:'🎁', scene:['🎁','🧣']},
-    {name:'Sangeet / Sufi Night', date:'Mon, 4 Jan 2027', time:'8:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#5b3a8c', colors:['#4a2f7a','#1f1448'], icon:'🎶', scene:['🌙','🎶'], dark:true},
-    {name:'Nikah Ceremony',       date:'Tue, 5 Jan 2027', time:'3:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#0f4a3c', colors:['#1b7a61','#0a3329'], icon:'🕌', scene:['🕌','🌙'], dark:true}
+    {art:'bane',name:'Bane Bethai',          date:'Sun, 3 Jan 2027', time:'7:00 PM',  place:'',               dress:'', swatch:'#c9a24b', colors:['#f6ecd0','#d8b968'], icon:'🪔', scene:['🪔','🌸']},
+    {art:'haldi',name:'Haldi / Mehndi',       date:'Mon, 4 Jan 2027', time:'12:00 PM', place:'Balaji Resorts', dress:'Lavender', swatch:'#b9a3e3', colors:['#e6dcf7','#a78bd6'], icon:'🌿', scene:['🌼','🤲']},
+    {art:'mayra',name:'Mayra',                date:'Mon, 4 Jan 2027', time:'3:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#c9a24b', colors:['#f3e3c4','#caa46a'], icon:'🎁', scene:['🎁','🧣']},
+    {art:'sangeet',name:'Sangeet / Sufi Night', date:'Mon, 4 Jan 2027', time:'8:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#5b3a8c', colors:['#4a2f7a','#1f1448'], icon:'🎶', scene:['🌙','🎶'], dark:true},
+    {art:'nikah',name:'Nikah Ceremony',       date:'Tue, 5 Jan 2027', time:'3:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#0f4a3c', colors:['#1b7a61','#0a3329'], icon:'🕌', scene:['🕌','🌙'], dark:true}
   ],
   // The Dinner section (shown as a deep emerald card)
   reception: {date:'Tuesday, 5 January 2027', time:'7:00 PM onwards', place:'Balaji Resorts, Kanpura Road, Rani Station, Rani, Dist. Pali (Raj.)', dress:''}
@@ -383,8 +414,100 @@ function medal(size){return `<svg class="medal" style="--ms:${size}px" viewBox="
 /* ---------------- build page ---------------- */
 const orn='<svg class="orn" viewBox="0 0 120 10"><path d="M0 5H48M72 5H120" stroke="#c9a24b" stroke-width="1"/><path d="M60 0l5 5-5 5-5-5z" fill="#c9a24b"/></svg>';
 const photos=C.photos;
+/* ---------------- cartoon scenes for the festivity cards (flat SVG, animated with CSS) ---------------- */
+const aStar=(x,y,s,d)=>`<path class="aa-tw" style="animation-delay:${d}s" d="M${x} ${y-s}L${x+s*.3} ${y-s*.3}L${x+s} ${y}L${x+s*.3} ${y+s*.3}L${x} ${y+s}L${x-s*.3} ${y+s*.3}L${x-s} ${y}L${x-s*.3} ${y-s*.3}Z" fill="#fff6d0"/>`;
+const aFlame=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><circle cy="-14" r="26" fill="url(#ag)" class="aa-glow"/><path class="aa-flame" d="M0 0Q-10 -15 0 -38Q10 -15 0 0Z" fill="#ffb02e" stroke="#ff8a00" stroke-width="1"/><path class="aa-flame" d="M0 -2Q-4.5 -11 0 -22Q4.5 -11 0 -2Z" fill="#fff3a0"/></g>`;
+const aDiya=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M-24 0Q0 26 24 0Z" fill="#c9762a" stroke="#7a4210" stroke-width="2"/><ellipse rx="24" ry="5" fill="#e9a54b" stroke="#7a4210" stroke-width="2"/></g>${aFlame(x,y-2,s)}`;
+const aMari=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f59e0b" stroke="#c2410c" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${(r*.4).toFixed(1)}" fill="#fcd34d"/>`;
+const aDefs=`<defs><radialGradient id="ag"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient><linearGradient id="ad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#d9b45a"/></linearGradient></defs>`;
+const aNote=(x,y,d,c)=>`<g class="aa-note" style="animation-delay:${d}s"><ellipse cx="${x}" cy="${y}" rx="7" ry="5" transform="rotate(-20 ${x} ${y})" fill="${c||'#ffe9a6'}"/><path d="M${x+6} ${y-2}V${y-28}Q${x+17} ${y-24} ${x+14} ${y-12}" fill="none" stroke="${c||'#ffe9a6'}" stroke-width="3" stroke-linecap="round"/></g>`;
+const aHeart=(x,y,d)=>`<path class="aa-note" style="animation-delay:${d}s" d="M${x} ${y}c-8-9-18-1-10 8l10 9 10-9c8-9-2-17-10-8Z" fill="#ff6b8a"/>`;
+const aDove=(x,y,d,sc)=>`<g class="aa-fly" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) scale(${sc||1})"><ellipse rx="15" ry="8" fill="#fff" stroke="#c9d3df" stroke-width="1.5"/><circle cx="14" cy="-6" r="5.5" fill="#fff" stroke="#c9d3df" stroke-width="1.5"/><path d="M19 -7L26 -5L19 -4Z" fill="#f59e0b"/><circle cx="16" cy="-7" r="1.2" fill="#333"/><path d="M-14 -2L-28 -8L-26 4Z" fill="#fff" stroke="#c9d3df" stroke-width="1.5"/><path class="aa-flap" d="M-3 -5Q-10 -30 -26 -24Q-14 -12 -2 -2Z" fill="#fff" stroke="#c9d3df" stroke-width="1.5"/></g></g>`;
+const aBfly=(x,y,c1,c2,d)=>`<g class="aa-float" style="animation-delay:${d}s"><g transform="translate(${x} ${y})"><ellipse class="aa-wl" cx="-9" cy="-3" rx="9" ry="12" fill="${c1}" stroke="${c2}" stroke-width="1.5"/><ellipse class="aa-wr" cx="9" cy="-3" rx="9" ry="12" fill="${c1}" stroke="${c2}" stroke-width="1.5"/><ellipse class="aa-wl" cx="-6" cy="9" rx="6" ry="7" fill="${c2}" opacity=".85"/><ellipse class="aa-wr" cx="6" cy="9" rx="6" ry="7" fill="${c2}" opacity=".85"/><path d="M0 -12V13" stroke="#4a2f1a" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
+const aBox=(x,y,w,h,c,s,rib)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}" stroke="${s}" stroke-width="2"/><rect x="${x+w/2-5}" y="${y}" width="10" height="${h}" fill="${rib}"/><rect x="${x}" y="${y+h*.4}" width="${w}" height="9" fill="${rib}"/>`;
+const aBow=(x,y,c)=>`<ellipse cx="${x-9}" cy="${y}" rx="11" ry="7" transform="rotate(-25 ${x-9} ${y})" fill="${c}" stroke="#a87a1e" stroke-width="1.5"/><ellipse cx="${x+9}" cy="${y}" rx="11" ry="7" transform="rotate(25 ${x+9} ${y})" fill="${c}" stroke="#a87a1e" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4.5" fill="#f0d98a" stroke="#a87a1e" stroke-width="1.5"/>`;
+
+const ART={
+/* Bane Bethai: decorated wooden seat, red cloth, marigolds, diyas, rangoli */
+bane:()=>`<svg viewBox="0 0 270 238" aria-hidden="true">${aDefs}
+ <ellipse cx="135" cy="216" rx="112" ry="13" fill="#7a1f16" opacity=".16"/>
+ <ellipse class="aa-pulse" cx="135" cy="216" rx="88" ry="9" fill="none" stroke="#b3202f" stroke-width="2" stroke-dasharray="3 6"/>
+ ${[0,1,2,3,4,5].map(i=>aMari(30,8+i*13,6)).join('')}${[0,1,2,3,4,5].map(i=>aMari(240,8+i*13,6)).join('')}
+ <rect x="88" y="172" width="12" height="42" rx="3" fill="#8a4b1c" stroke="#5a2e10" stroke-width="2"/><rect x="170" y="172" width="12" height="42" rx="3" fill="#8a4b1c" stroke="#5a2e10" stroke-width="2"/>
+ <rect x="76" y="152" width="118" height="20" rx="6" fill="#a8602a" stroke="#5a2e10" stroke-width="2"/>
+ <path d="M70 146H200L192 190Q135 204 78 190Z" fill="#c0392b" stroke="#7d1f16" stroke-width="2"/>
+ <path d="M80 178Q135 192 190 178" fill="none" stroke="#f0d98a" stroke-width="3" stroke-dasharray="6 4"/>
+ ${[0,1,2,3,4,5,6,7,8].map(i=>aMari(80+i*13.7,146,7)).join('')}
+ ${aDiya(135,142,1.1)}${aDiya(36,212,.9)}${aDiya(234,212,.9)}
+ ${aStar(62,62,9,0)}${aStar(212,50,10,.7)}${aStar(150,34,7,1.3)}${aStar(104,92,6,.4)}${aStar(186,96,6,1)}
+ <ellipse class="aa-fall" style="animation-delay:0s" cx="92" cy="14" rx="6" ry="3.5" fill="#f472b6"/><ellipse class="aa-fall" style="animation-delay:1.4s" cx="150" cy="8" rx="6" ry="3.5" fill="#fb923c"/><ellipse class="aa-fall" style="animation-delay:2.6s" cx="196" cy="12" rx="6" ry="3.5" fill="#f472b6"/>
+</svg>`,
+
+/* Haldi / Mehndi (lavender): hennaed hand, haldi bowl, butterflies */
+haldi:()=>`<svg viewBox="0 0 270 238" aria-hidden="true">${aDefs}
+ <ellipse cx="135" cy="222" rx="112" ry="10" fill="#3b2a6b" opacity=".16"/>
+ <g transform="translate(20 0)"> ${[[60,70],[80,84],[100,78],[120,62]].map(([x,h])=>`<rect x="${x}" y="${108-h}" width="18" height="${h+20}" rx="9" fill="#f3c995" stroke="#b9824a" stroke-width="2"/>`).join('')}
+ <rect x="36" y="122" width="18" height="56" rx="9" transform="rotate(-38 45 150)" fill="#f3c995" stroke="#b9824a" stroke-width="2"/>
+ <rect x="56" y="98" width="82" height="94" rx="30" fill="#f3c995" stroke="#b9824a" stroke-width="2"/>
+ <rect x="74" y="184" width="46" height="26" rx="8" fill="#f3c995" stroke="#b9824a" stroke-width="2"/>
+ <rect x="68" y="198" width="58" height="9" rx="4.5" fill="#f0d98a" stroke="#a87a1e" stroke-width="1.5"/><rect x="68" y="209" width="58" height="9" rx="4.5" fill="#f0d98a" stroke="#a87a1e" stroke-width="1.5"/>
+ <g fill="none" stroke="#8b2f10" stroke-width="2.2" stroke-linecap="round">
+  <circle cx="97" cy="142" r="8"/>${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${(97+16*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(142+16*Math.sin(a*Math.PI/180)).toFixed(1)}" r="4.2"/>`).join('')}
+  <path class="aa-draw" d="M69 96q7-9 0-18q-7-9 0-18"/><path class="aa-draw" style="animation-delay:.3s" d="M89 96q7-9 0-18q-7-9 0-18q7-9 0-18"/><path class="aa-draw" style="animation-delay:.6s" d="M109 96q7-9 0-18q-7-9 0-18q7-9 0-14"/><path class="aa-draw" style="animation-delay:.9s" d="M129 98q7-9 0-18q-7-9 0-14"/>
+  <path class="aa-draw" style="animation-delay:1.2s" d="M64 170Q97 196 130 170"/><path class="aa-draw" style="animation-delay:1.5s" d="M66 114Q97 100 128 114"/>
+ </g>
+ <g fill="#8b2f10"><circle cx="69" cy="58" r="2.4"/><circle cx="89" cy="44" r="2.4"/><circle cx="109" cy="52" r="2.4"/><circle cx="129" cy="68" r="2.4"/></g></g>
+ <path d="M166 162Q206 222 246 162Z" fill="#d9822b" stroke="#7a4210" stroke-width="2"/><ellipse cx="206" cy="162" rx="40" ry="8" fill="#f1a64a" stroke="#7a4210" stroke-width="2"/>
+ <path d="M171 160Q206 118 241 160Q206 170 171 160Z" fill="#ffd400" stroke="#d99a00" stroke-width="2"/><path d="M186 146Q200 134 214 142" fill="none" stroke="#fff3a0" stroke-width="3" stroke-linecap="round"/>
+ ${aMari(176,172,6)}${aMari(236,172,6)}${aMari(206,128,7)}
+ ${aBfly(172,52,'#f472b6','#be185d',0)}${aBfly(236,92,'#fde047','#ca8a04',1.2)}${aBfly(34,40,'#93c5fd','#1d4ed8',.6)}
+ ${aStar(214,30,7,.2)}${aStar(30,100,6,1)}${aStar(150,16,6,.8)}
+</svg>`,
+
+/* Mayra: gifts from the maternal family */
+mayra:()=>`<svg viewBox="0 0 270 238" aria-hidden="true">${aDefs}
+ <ellipse cx="135" cy="218" rx="116" ry="11" fill="#5a3a12" opacity=".2"/>
+ ${aBox(24,170,58,46,'#7e57c2','#4527a0','#f0d98a')}${aBow(53,168,'#f0d98a')}
+ ${aBox(186,160,62,56,'#c0392b','#7d1f16','#f0d98a')}${aBow(217,158,'#f0d98a')}
+ ${aBox(82,132,106,84,'#1b7a61','#0a3329','#f0d98a')}
+ <g class="aa-bounce"><rect x="76" y="114" width="118" height="22" rx="4" fill="#22906f" stroke="#0a3329" stroke-width="2"/><rect x="130" y="114" width="10" height="22" fill="#f0d98a"/>${aBow(135,110,'#f0d98a')}</g>
+ ${aHeart(104,92,0)}${aHeart(170,86,1)}${aHeart(138,70,2)}${aHeart(60,130,1.5)}${aHeart(222,126,.6)}
+ ${aStar(40,50,9,0)}${aStar(228,52,10,.6)}${aStar(135,30,7,1.2)}${aStar(70,92,6,.9)}${aStar(206,100,6,.3)}
+</svg>`,
+
+/* Sangeet / Sufi Night: night sky, crescent, stars, dholak, rising notes, lantern */
+sangeet:()=>`<svg viewBox="0 0 270 238" aria-hidden="true">${aDefs}
+ <circle class="aa-glow" cx="62" cy="58" r="44" fill="url(#ag)"/>
+ <path d="M74 32A30 30 0 1 0 74 84A26 26 0 1 1 74 32Z" fill="#fde68a" stroke="#f0c040" stroke-width="1"/>
+ ${aStar(120,34,8,0)}${aStar(160,60,6,.6)}${aStar(26,120,6,1.1)}${aStar(100,86,5,.3)}${aStar(190,30,7,1.4)}${aStar(244,100,6,.9)}${aStar(142,98,5,1.7)}
+ <g class="aa-pulse"><path d="M72 134Q135 114 198 134L192 200Q135 218 78 200Z" fill="#b5651d" stroke="#5a2e10" stroke-width="2"/>
+  <ellipse cx="72" cy="168" rx="10" ry="34" fill="#e9c98f" stroke="#5a2e10" stroke-width="2"/><ellipse cx="198" cy="168" rx="10" ry="34" fill="#e9c98f" stroke="#5a2e10" stroke-width="2"/>
+  <path d="M82 140L98 196L114 136L130 198L146 134L162 198L178 136L192 196" fill="none" stroke="#e11d48" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M80 168Q135 180 192 168" fill="none" stroke="#f0d98a" stroke-width="3" stroke-dasharray="5 4"/></g>
+ ${aNote(100,118,0)}${aNote(145,108,1,'#ffd1e8')}${aNote(190,118,2,'#bfe3ff')}
+ <g class="aa-sway"><path d="M232 0V26" stroke="#d9b655" stroke-width="1.6"/><path d="M219 28h26l5 40h-36Z" fill="#ffcf6b" stroke="#b8892b" stroke-width="2"/><path d="M216 28h32l-6-8h-20Z" fill="#b8892b"/><circle class="aa-glow" cx="232" cy="48" r="26" fill="url(#ag)"/></g>
+</svg>`,
+
+/* Nikah: mosque with minarets, glowing crescent, doves, stars */
+nikah:()=>`<svg viewBox="0 0 270 238" aria-hidden="true">${aDefs}
+ ${aStar(40,40,8,0)}${aStar(230,36,9,.6)}${aStar(190,78,6,1.2)}${aStar(80,84,6,.3)}${aStar(250,120,6,.9)}${aStar(18,110,6,1.5)}
+ <ellipse cx="135" cy="216" rx="122" ry="12" fill="#04201a" opacity=".5"/>
+ <rect x="50" y="98" width="22" height="116" fill="#f4dfa0" stroke="#b8892b" stroke-width="2"/><path d="M47 98Q61 66 75 98Z" fill="url(#ad)" stroke="#b8892b" stroke-width="2"/><rect x="46" y="124" width="30" height="7" fill="#d9b455" stroke="#b8892b" stroke-width="1.5"/><path d="M61 66V54" stroke="#b8892b" stroke-width="2"/><circle cx="61" cy="51" r="3.5" fill="#ffe08a"/>
+ <rect x="198" y="98" width="22" height="116" fill="#f4dfa0" stroke="#b8892b" stroke-width="2"/><path d="M195 98Q209 66 223 98Z" fill="url(#ad)" stroke="#b8892b" stroke-width="2"/><rect x="194" y="124" width="30" height="7" fill="#d9b455" stroke="#b8892b" stroke-width="1.5"/><path d="M209 66V54" stroke="#b8892b" stroke-width="2"/><circle cx="209" cy="51" r="3.5" fill="#ffe08a"/>
+ <rect x="92" y="130" width="86" height="82" fill="#f6e8b8" stroke="#b8892b" stroke-width="2"/>
+ <path d="M86 130Q135 54 184 130Z" fill="url(#ad)" stroke="#b8892b" stroke-width="2"/>
+ <path d="M135 76V58" stroke="#b8892b" stroke-width="2.4"/>
+ <circle class="aa-glow" cx="135" cy="44" r="26" fill="url(#ag)"/><path d="M137 30A14 14 0 1 0 137 58A11 11 0 1 1 137 30Z" fill="#ffe08a" stroke="#d9a21a" stroke-width="1"/>
+ <path class="aa-glow" d="M117 212V172Q135 146 153 172V212Z" fill="#ffcf6b" stroke="#b8892b" stroke-width="2"/><path d="M125 212V176Q135 160 145 176V212Z" fill="#fff0b0"/>
+ <path class="aa-glow" style="animation-delay:.8s" d="M99 160V148Q104 140 109 148V160Z" fill="#ffd978" stroke="#b8892b" stroke-width="1.5"/><path class="aa-glow" style="animation-delay:1.4s" d="M161 160V148Q166 140 171 148V160Z" fill="#ffd978" stroke="#b8892b" stroke-width="1.5"/>
+ ${aDove(30,70,0,1)}${aDove(40,118,3.4,.8)}
+</svg>`
+};
+/* keep each scene at the top of its box (the info panel covers the lower part of the card) */
+Object.keys(ART).forEach(k=>{const fn=ART[k];ART[k]=()=>fn().replace('<svg ','<svg preserveAspectRatio="xMidYMin meet" ')});
+
 const fnCards=C.functions.map(f=>`<div class="cd" style="background:linear-gradient(160deg,${f.colors[0]},${f.colors[1]})">
-  <div class="scene"><b>${f.scene[0]}</b><b>${f.scene[1]}</b><span class="ico">${f.icon}</span>${f.song?'<span class="snd" aria-hidden="true"><i></i><i></i><i></i></span>':''}</div>
+  <div class="scene${f.art&&ART[f.art]?' art':''}">${f.art&&ART[f.art]?ART[f.art]():'<b>'+f.scene[0]+'</b><b>'+f.scene[1]+'</b><span class="ico">'+f.icon+'</span>'}${f.song?'<span class="snd" aria-hidden="true"><i></i><i></i><i></i></span>':''}</div>
   <div class="info"><h3>${f.name}</h3><div class="dt">${f.date} · ${f.time}</div>${f.place?`<div class="pl">${f.place}</div>`:''}
   ${f.dress?`<div class="dress"><span class="sw" style="background:${f.swatch}"></span>${t('dress')}: ${f.dress}</div>`:''}</div></div>`);
 const phs=['#d98ca0','#c9a24b','#8f5a7a','#e0a58f','#b36b7b'];
