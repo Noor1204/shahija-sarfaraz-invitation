@@ -105,10 +105,10 @@ h2.sec{font-size:clamp(26px,8vw,34px);color:var(--gold2);margin:6px 0 4px;text-s
 .p1{height:100svh;min-height:500px;padding:30px 0 16px;display:flex;align-items:center;justify-content:center}
 .arch{position:relative;width:min(92vw,400px);height:calc(100svh - 48px);min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:13svh 28px 5svh}
 .archclip{position:absolute;inset:0;clip-path:polygon(50% 1.5%,56% 9%,68% 14%,92% 20%,97% 26%,97% 100%,3% 100%,3% 26%,8% 20%,32% 14%,44% 9%);overflow:hidden;background:linear-gradient(180deg,#0a3a2d,#06241c)}
-.archbg{position:absolute;inset:-6%;background:center 16%/cover;opacity:0;filter:blur(1.4px) brightness(.66);animation:zoomy 20s ease-in-out infinite alternate}
-.archbg.on{opacity:.62}
+.archbg{position:absolute;inset:0;background:center bottom/cover;opacity:0;filter:blur(1px) brightness(.75)}
+.archbg.on{opacity:.92}
 @keyframes zoomy{to{transform:scale(1.14)}}
-.archclip .veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(20,96,75,.18),rgba(4,28,22,.5))}
+.archclip .veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(20,96,75,.10),rgba(4,28,22,.42))}
 .archsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(240,200,90,.35))}
 .arch>*:not(.archclip):not(.archsvg){position:relative}
 .nm{font-family:'Playfair Display','Noto Sans Devanagari',serif;font-size:min(8.6vw,5svh,38px);color:#f6dc8a;line-height:1.12;min-height:1.15em;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.45);text-align:center}
@@ -280,7 +280,8 @@ const CONFIG = {
   mapsLink: 'https://share.google/9OLNAUfgXTpl77dei',
   music: '',                 // '' if none
   youtube: '',                       // used only when music is ''
-  photos: [                          // [] shows placeholders; photo #1 is also the cover-page background
+  firstPageBg: 'photos/cover1.jpg',          // tall bride photo behind the names on page 1 (fits the arch, face kept low)
+  photos: [                          // [] shows placeholders
     {src:'photos/photo1.jpg',  cap:'A smile that says it all'},
     {src:'photos/photo2.jpg',  cap:'Dressed for the celebration'},
     {src:'photos/photo3.jpg',  cap:'Lights, flowers and good memories'},
@@ -470,7 +471,7 @@ $('#main').innerHTML=`
 </section>`;
 
 /* photo #1 as blurred cover background */
-if(photos[0]&&photos[0].src){$('#archbg').style.backgroundImage=`url('${photos[0].src}')`;$('#archbg').classList.add('on')}
+{const fp=C.firstPageBg||(photos[0]&&photos[0].src);if(fp){$('#archbg').style.backgroundImage=`url('${fp}')`;$('#archbg').classList.add('on')}}
 
 /* ---------------- front cover (built in code; set CONFIG.coverImage to use a picture instead) ---------------- */
 function coverHTML(){
