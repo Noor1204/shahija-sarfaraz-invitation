@@ -303,11 +303,11 @@ const CONFIG = {
   ],
   functions: [
     // dress: '' hides the dress-code row. place: '' hides the place row.
-    {name:'Bane Bethai',          date:'Sun, 3 Jan 2027', time:'7:00 PM',  place:'',               dress:'', swatch:'#c9a24b', colors:['#f6ecd0','#d8b968'], icon:'🪔', scene:['🪔','🌸']},
-    {name:'Haldi / Mehndi',       date:'Mon, 4 Jan 2027', time:'12:00 PM', place:'Balaji Resorts', dress:'Lavender', swatch:'#b9a3e3', colors:['#e6dcf7','#a78bd6'], icon:'🌿', scene:['🌼','🤲']},
-    {name:'Mayra',                date:'Mon, 4 Jan 2027', time:'3:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#c9a24b', colors:['#f3e3c4','#caa46a'], icon:'🎁', scene:['🎁','🧣']},
-    {name:'Sangeet / Sufi Night', date:'Mon, 4 Jan 2027', time:'8:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#5b3a8c', colors:['#4a2f7a','#1f1448'], icon:'🎶', scene:['🌙','🎶'], dark:true},
-    {name:'Nikah Ceremony',       date:'Tue, 5 Jan 2027', time:'3:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#0f4a3c', colors:['#1b7a61','#0a3329'], icon:'🕌', scene:['🕌','🌙'], dark:true}
+    {name:'Bane Bethai',song:'songs/bane-bethai.mp3',          date:'Sun, 3 Jan 2027', time:'7:00 PM',  place:'',               dress:'', swatch:'#c9a24b', colors:['#f6ecd0','#d8b968'], icon:'🪔', scene:['🪔','🌸']},
+    {name:'Haldi / Mehndi',song:'songs/haldi-mehndi.mp3',       date:'Mon, 4 Jan 2027', time:'12:00 PM', place:'Balaji Resorts', dress:'Lavender', swatch:'#b9a3e3', colors:['#e6dcf7','#a78bd6'], icon:'🌿', scene:['🌼','🤲']},
+    {name:'Mayra',song:'songs/mayra.mp3',                date:'Mon, 4 Jan 2027', time:'3:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#c9a24b', colors:['#f3e3c4','#caa46a'], icon:'🎁', scene:['🎁','🧣']},
+    {name:'Sangeet / Sufi Night',song:'songs/sangeet.mp3', date:'Mon, 4 Jan 2027', time:'8:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#5b3a8c', colors:['#4a2f7a','#1f1448'], icon:'🎶', scene:['🌙','🎶'], dark:true},
+    {name:'Nikah Ceremony',song:'songs/nikah.mp3',       date:'Tue, 5 Jan 2027', time:'3:00 PM',  place:'Balaji Resorts', dress:'', swatch:'#0f4a3c', colors:['#1b7a61','#0a3329'], icon:'🕌', scene:['🕌','🌙'], dark:true}
   ],
   // The Dinner section (shown as a deep emerald card)
   reception: {date:'Tuesday, 5 January 2027', time:'7:00 PM onwards', place:'Balaji Resorts, Kanpura Road, Rani Station, Rani, Dist. Pali (Raj.)', dress:''}
@@ -649,19 +649,19 @@ const car2=carousel($('#car2'),$('#dots2'),photoCards);
    Add  song:'songs/xyz.mp3'  to a function in CONFIG to switch this on for that card.        */
 const hasCardSongs=C.functions.some(f=>f.song);
 const fa=new Audio();fa.loop=true;fa.preload='none';fa.volume=0;
-let faIdx=-1,faFade=null,festView=false,allMuted=false,bgWas=false;
+let faIdx=-1,faFade=null,faTok=0,festView=false,allMuted=false,bgWas=false;   /* faTok: only the newest request may start a song, so quick swipes cannot leave an old song playing */
 const faTo=(v,ms,done)=>{clearInterval(faFade);const s=fa.volume,t0=performance.now();faFade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);fa.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k>=1){clearInterval(faFade);if(done)done()}},40)};
 function songBadges(on){document.querySelectorAll('#car1 .cd').forEach((c,k)=>c.classList.toggle('songon',on===k))}
 function bgPause(){if(typeof au!=='undefined'&&au&&!au.paused){bgWas=true;fadeTo(0,500)}}
 function bgResume(){if(bgWas&&!allMuted&&typeof au!=='undefined'&&au){bgWas=false;au.play().then(()=>fadeTo(.5,900)).catch(()=>{})}}
-function faStop(){faIdx=-1;songBadges(-1);if(!fa.paused)faTo(0,450,()=>fa.pause());bgResume()}
+function faStop(){faTok++;faIdx=-1;songBadges(-1);if(!fa.paused)faTo(0,450,()=>fa.pause());bgResume()}
 function cardSong(i){
   if(!hasCardSongs||!festView||allMuted)return;
   const src=C.functions[i]&&C.functions[i].song;
   if(!src){faStop();return}
   if(faIdx===i&&!fa.paused)return;
-  faIdx=i;bgPause();songBadges(i);
-  const begin=()=>{fa.src=src;fa.currentTime=0;const p=fa.play();if(p&&p.then)p.then(()=>faTo(.7,900)).catch(()=>{songBadges(-1)})};
+  const tok=++faTok;faIdx=i;bgPause();songBadges(i);
+  const begin=()=>{if(tok!==faTok)return;fa.src=src;fa.currentTime=0;const p=fa.play();if(p&&p.then)p.then(()=>{if(tok===faTok)faTo(.7,900)}).catch(()=>{if(tok===faTok)songBadges(-1)})};
   if(!fa.paused)faTo(0,300,begin);else begin();
 }
 fa.addEventListener('error',()=>{if(faIdx>=0){songBadges(-1);faIdx=-1;bgResume()}});
@@ -732,7 +732,7 @@ function startMusic(){if(!au)return;au.play().then(()=>{playing=true;mbtn.classL
 mbtn.onclick=()=>{
   if(hasCardSongs){
     allMuted=!allMuted;mbtn.classList.toggle('eq',!allMuted);
-    if(allMuted){if(au&&!au.paused){bgWas=true;fadeTo(0,300)}if(!fa.paused)faTo(0,300,()=>fa.pause());songBadges(-1)}
+    if(allMuted){faTok++;if(au&&!au.paused){bgWas=true;fadeTo(0,300)}if(!fa.paused)faTo(0,300,()=>fa.pause());songBadges(-1)}
     else if(festView){cardSong(car1.idx)}else{bgWas=true;bgResume()}
     return;
   }
