@@ -222,10 +222,10 @@ h2.sec,.nm,.recep h2,.close h2,.recep .big,.close .fam{color:#f6dc8a;text-shadow
 /* tap overlay on the picture cover */
 .tapbox{position:absolute;left:50%;top:50%;width:min(100vw,calc(100svh*.5628));aspect-ratio:941/1672;transform:translate(-50%,-50%);pointer-events:none;z-index:2;transition:opacity .35s}
 #stage.open .tapbox{opacity:0}
-.tapt{position:absolute;left:0;right:0;top:68.8%;transform:translateY(-50%);text-align:center;font-family:'Cinzel','Playfair Display',serif;font-weight:700;letter-spacing:.28em;padding-left:.28em;white-space:nowrap;font-size:calc(var(--u,3.75px)*5.2);color:#ffe9a6;text-shadow:0 0 calc(var(--u,3.75px)*3) rgba(255,205,90,.85),0 2px 4px rgba(0,0,0,.6);animation:tglow 1.6s ease-in-out infinite}
+.tapt{position:absolute;left:0;right:0;top:66%;transform:translateY(-50%);text-align:center;font-family:'Cinzel','Playfair Display',serif;font-weight:700;letter-spacing:.28em;padding-left:.28em;white-space:nowrap;font-size:calc(var(--u,3.75px)*5.2);color:#ffe9a6;text-shadow:0 0 calc(var(--u,3.75px)*3) rgba(255,205,90,.85),0 2px 4px rgba(0,0,0,.6);animation:tglow 1.6s ease-in-out infinite}
 .tapt i{font-style:normal;color:#f0d98a;margin:0 .3em;font-size:.8em}
 @keyframes tglow{50%{text-shadow:0 0 calc(var(--u,3.75px)*6) rgba(255,215,110,1),0 2px 4px rgba(0,0,0,.6)}}
-.tapf{position:absolute;left:50%;top:74.6%;width:calc(var(--u,3.75px)*14);height:calc(var(--u,3.75px)*14);transform:translate(-50%,-50%)}
+.tapf{position:absolute;left:50%;top:72.6%;width:calc(var(--u,3.75px)*14);height:calc(var(--u,3.75px)*14);transform:translate(-50%,-50%)}
 .tapf svg{position:absolute;inset:8%;width:84%;height:84%;fill:#ffe9a6;filter:drop-shadow(0 0 calc(var(--u,3.75px)*2.5) #ffc94d);animation:fblink 1s ease-in-out infinite}
 @keyframes fblink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.86)}}
 .tapf .rg{position:absolute;inset:0;border-radius:50%;border:2px solid #ffe08a;opacity:0;animation:ripple 1.6s ease-out infinite}
@@ -276,7 +276,7 @@ h2.sec,.nm,.recep h2,.close h2,.recep .big,.close .fam{color:#f6dc8a;text-shadow
 const CONFIG = {
   lang: 'en',                        // 'en' | 'hi' | 'hinglish'
   coverInitials: 'S & S',                    // big gold initials on the front cover
-  coverImage: 'cover-final.webp',            // your front-cover picture (S & S, without the small baked-in "tap" text). '' = cover built in code
+  coverImage: 'cover-nodate.webp',           // front-cover picture (S & S; the date and the small "tap" text are NOT in it - the date is revealed by the tassel). '' = cover built in code
   groom: 'Sarfaraz Mohammad', groomParents: 'Mrs. Jebunisa Usta & Mr. Sher Mohammad Ji',
   bride: 'Shahija Ansari', brideParents: 'Mrs. Shayma Ansari & Mr. Intezar Ali',
   closingLine: 'With love & duas',
