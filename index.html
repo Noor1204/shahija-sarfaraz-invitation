@@ -6,7 +6,7 @@
 <title>Shahija & Sarfaraz Nikah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Naskh+Arabic:wght@500;700&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Naskh+Arabic:wght@500;700&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#0f4a3c;--wine2:#0a3329;--gold:#c9a24b;--gold2:#f0d98a;--ivory:#fbf6ea;--cream:#f6ecd2;--ink:#23332e;--bg0:#06241c;--bg1:#0b3a2e;--bg2:#14604b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -169,7 +169,7 @@ h2.sec{font-size:clamp(26px,8vw,34px);color:var(--gold2);margin:6px 0 4px;text-s
 .dots i.on{background:var(--gold2);width:20px;border-radius:5px}
 
 /* dinner card */
-.recep{width:min(90vw,380px);margin:0 auto;border-radius:22px;padding:48px 24px;color:var(--gold2);background:radial-gradient(circle at 50% 0,#1d7d63,var(--wine) 55%,var(--wine2));border:1.5px solid var(--gold2);box-shadow:0 0 0 5px rgba(201,162,75,.12),0 0 44px rgba(240,217,138,.2),0 18px 36px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.recep{width:min(90vw,380px);margin:0 auto;border-radius:22px;padding:30px 22px 64px;color:var(--gold2);background:radial-gradient(circle at 50% 0,#1d7d63,var(--wine) 55%,var(--wine2));border:1.5px solid var(--gold2);box-shadow:0 0 0 5px rgba(201,162,75,.12),0 0 44px rgba(240,217,138,.2),0 18px 36px rgba(0,0,0,.4);position:relative;overflow:hidden}
 .recep h2{font-size:30px;color:#fff3c9}
 .recep p{margin:6px 0;font-size:14px}
 .recep .big{font-family:'Playfair Display',serif;font-size:22px}
@@ -177,7 +177,10 @@ h2.sec{font-size:clamp(26px,8vw,34px);color:var(--gold2);margin:6px 0 4px;text-s
 @keyframes tw{0%,100%{opacity:.1;transform:rotate(45deg) scale(.4)}50%{opacity:1;transform:rotate(45deg) scale(1.2)}}
 .recep .fl{position:absolute;width:120px;opacity:0;transform:scale(.2)}
 .recep.in .fl{animation:bloom 1.8s cubic-bezier(.2,1.2,.3,1) .4s both}
-.recep .f1{left:-34px;bottom:-34px}.recep .f2{right:-34px;top:-34px}
+.recep .fl{width:96px}.recep .f1{left:-42px;bottom:-42px}.recep .f2{right:-42px;top:-42px}
+.recep>*:not(.fl):not(.sp){position:relative;z-index:2}
+.recep .eyebrow{font-size:min(17px,4.8vw);font-weight:700;letter-spacing:.1em;line-height:1.7;margin:2px 0 14px;white-space:nowrap}
+.recep p{overflow-wrap:anywhere}
 
 /* location */
 .map{display:block;width:min(90vw,380px);margin:0 auto;border-radius:20px;overflow:hidden;border:1.5px solid var(--gold2);box-shadow:0 0 30px rgba(240,217,138,.15),0 12px 26px rgba(0,0,0,.4);text-decoration:none;color:var(--ink);background:#efe6d2}
@@ -240,7 +243,7 @@ h2.sec,.nm,.recep h2,.close h2,.recep .big,.close .fam{color:#f6dc8a;text-shadow
 /* "Weds" on its own centred line between the two names */
 .wd{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:.7em;line-height:1.5;letter-spacing:.04em;text-transform:none;color:var(--gold);text-shadow:none}
 .paper .wd{color:#b8892b}
-.recep .wd{font-size:1.5em;letter-spacing:.02em;color:var(--gold2)}
+.recep .wd{font-size:1.4em;font-weight:600;letter-spacing:.02em;color:var(--gold2)}
 
 </style>
 </head>
