@@ -624,7 +624,7 @@ function typeIn(el,txt,step){
 function playNames(){const d=typeIn($('#nB'),C.bride,85);setTimeout(()=>typeIn($('#nG'),C.groom,85),d+250)}
 
 /* ---------------- carousel ---------------- */
-function carousel(el,dotsEl,cards,onChange,onTap){
+function carousel(el,dotsEl,cards,onChange,onTouch){
   el.innerHTML=cards.join('');const els=[...el.children],n=els.length;let idx=0;
   dotsEl.innerHTML=els.map(()=>'<i></i>').join('');const dots=[...dotsEl.children];
   function layout(){els.forEach((c,i)=>{
@@ -634,14 +634,15 @@ function carousel(el,dotsEl,cards,onChange,onTap){
   });dots.forEach((d,i)=>d.classList.toggle('on',i===idx))}
   const go=s=>{idx=(idx+s+n)%n;layout();if(onChange)onChange(idx)};
   let sx=null;
-  el.addEventListener('pointerdown',e=>{sx=e.clientX});
-  const end=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>35)go(dx<0?1:-1);else if(Math.abs(dx)<10&&onTap&&e.target.closest&&e.target.closest('.cd.active'))onTap(idx)};
+  el.addEventListener('pointerdown',e=>{sx=e.clientX;if(onTouch&&e.target.closest&&e.target.closest('.cd.active'))onTouch(idx,false)});
+  el.addEventListener('touchend',()=>{if(onTouch)onTouch(idx,true)},{passive:true});
+  const end=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>35)go(dx<0?1:-1)};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',()=>sx=null);
   el.addEventListener('click',e=>{const r=el.getBoundingClientRect();if(sx!=null)return;});
   layout();return{go,get idx(){return idx}};
 }
 
-const car1=carousel($('#car1'),$('#dots1'),fnCards,i=>{festView=true;cardSong(i)},i=>cardTap(i));
+const car1=carousel($('#car1'),$('#dots1'),fnCards,i=>{festView=true;cardSong(i)},(i,force)=>cardTouch(i,force));
 const car2=carousel($('#car2'),$('#dots2'),photoCards);
 
 /* ---------------- Wedding Festivities: every card has its own song ----------------
@@ -652,32 +653,31 @@ const car2=carousel($('#car2'),$('#dots2'),photoCards);
    Add  song:'songs/xyz.mp3'  to a function in CONFIG to switch this on for that card.        */
 const hasCardSongs=C.functions.some(f=>f.song);
 const fa=new Audio();fa.loop=true;fa.preload='none';fa.volume=0;
-let faIdx=-1,faFade=null,faTok=0,festView=false,allMuted=false,bgWas=false;   /* faTok: only the newest request may start a song, so quick swipes cannot leave an old song playing */
+let faIdx=-1,faFade=null,faTok=0,faCur='',festView=false,allMuted=false,bgWas=false;   /* faTok: only the newest request may start a song, so quick swipes cannot leave an old song playing */
 const faTo=(v,ms,done)=>{clearInterval(faFade);const s=fa.volume,t0=performance.now();faFade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);fa.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k>=1){clearInterval(faFade);if(done)done()}},40)};
 function songBadges(on){document.querySelectorAll('#car1 .cd').forEach((c,k)=>c.classList.toggle('songon',on===k))}
 function bgPause(){if(typeof au!=='undefined'&&au&&!au.paused){bgWas=true;fadeTo(0,500)}}
 function bgResume(){if(bgWas&&!allMuted&&typeof au!=='undefined'&&au){bgWas=false;au.play().then(()=>fadeTo(.5,900)).catch(()=>{})}}
 function faStop(){faTok++;faIdx=-1;songBadges(-1);if(!fa.paused)faTo(0,450,()=>fa.pause());bgResume()}
-function cardSong(i){
+function cardSong(i,force){
   if(!hasCardSongs||!festView||allMuted)return;
   const src=C.functions[i]&&C.functions[i].song;
   if(!src){faStop();return}
-  if(faIdx===i&&!fa.paused)return;
+  if(faIdx===i&&!fa.paused&&!(force&&fa.currentTime===0))return;
   const tok=++faTok;faIdx=i;bgPause();songBadges(i);
-  const begin=()=>{if(tok!==faTok)return;fa.src=src;fa.currentTime=0;const p=fa.play();if(p&&p.then)p.then(()=>{if(tok===faTok)faTo(.7,900)}).catch(()=>{if(tok===faTok)songBadges(-1)})};
-  if(!fa.paused)faTo(0,300,begin);else begin();
+  const begin=()=>{if(tok!==faTok)return;if(faCur!==src){clearInterval(faFade);fa.volume=0;fa.src=src;faCur=src;fa.currentTime=0}const p=fa.play();if(p&&p.then)p.then(()=>{if(tok===faTok)faTo(.7,900)}).catch(()=>{if(tok===faTok)songBadges(-1)})};
+  begin();   /* switch at once: an iPhone only allows play() while the finger is still on the screen */
 }
-function cardTap(i){
+/* touching the card in front (or swiping to another) starts its song; touchend re-tries because iPhones only accept play() from the end of a touch */
+function cardTouch(i,force){
   if(!hasCardSongs||allMuted)return;
   if(!(C.functions[i]&&C.functions[i].song))return;
-  festView=true;
-  if(faIdx===i&&!fa.paused){faStop();return}
-  cardSong(i);
+  festView=true;cardSong(i,force);
 }
 fa.addEventListener('error',()=>{if(faIdx>=0){songBadges(-1);faIdx=-1;bgResume()}});
 function unlockCardSongs(){            /* iPhones only let an audio element play later if it was started once by a tap */
   if(!hasCardSongs)return;
-  try{fa.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';fa.volume=0;const p=fa.play();if(p&&p.then)p.then(()=>fa.pause()).catch(()=>{})}catch(e){}
+  try{fa.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';faCur='';fa.volume=0;const p=fa.play();if(p&&p.then)p.then(()=>fa.pause()).catch(()=>{})}catch(e){}
 }
 if(hasCardSongs){
   new IntersectionObserver(en=>{const v=en[0].isIntersecting;if(v===festView)return;festView=v;if(!v)faStop()},{threshold:.55}).observe($('#s3'));
