@@ -230,6 +230,9 @@ h2.sec,.nm,.recep h2,.close h2,.recep .big,.close .fam{color:#f6dc8a;text-shadow
 @keyframes fblink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.86)}}
 .tapf .rg{position:absolute;inset:0;border-radius:50%;border:2px solid #ffe08a;opacity:0;animation:ripple 1.6s ease-out infinite}
 .tapf .r2{animation-delay:.8s}
+.cd .tapsong{position:absolute;top:12px;right:12px;display:none;align-items:center;padding:5px 10px;border-radius:12px;background:rgba(7,40,31,.66);border:1px solid rgba(240,217,138,.7);color:#ffe9a6;font-size:11px;font-weight:600;letter-spacing:.04em;pointer-events:none;animation:tsp 1.8s ease-in-out infinite}
+.cd.active:not(.songon) .tapsong{display:flex}
+@keyframes tsp{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
 .cd .snd{position:absolute;top:12px;right:12px;display:none;align-items:flex-end;gap:2px;height:22px;padding:5px 8px;border-radius:12px;background:rgba(7,40,31,.62);border:1px solid rgba(240,217,138,.65)}
 .cd.songon .snd{display:flex}
 .cd .snd i{display:block;width:3px;height:12px;background:#ffe9a6;animation:eq .9s ease-in-out infinite}
@@ -315,9 +318,9 @@ const CONFIG = {
 
 /* ---------------- strings ---------------- */
 const L={
- en:{together:'Together with their families',weds:'Weds',son:'Son of',dau:'Daughter of',invite:'cordially invite you to the joyous celebration of their Nikah',save:'Save the Date',pull:'Pull the golden tassel down to reveal the date',pulldown:'PULL DOWN',taptxt:'TAP TO OPEN',fest:'Wedding Festivities',story:'Our Story',recep:'Dinner',loc:'Location',dir:'Get directions',copy:'Copy address',copied:'Copied!',cal:'Add to calendar',days:'days',hrs:'hrs',min:'min',sec:'sec',tap:'Tap the book to open',cant:"We can't wait to celebrate with you",dress:'Dress code',today:'Today is the big day!',song:'Our song',load:'Preparing your invitation…',pheras:'Nikah at',tapmap:'Tap to open map',swipe:'Swipe'},
- hi:{together:'अपने परिवारों के साथ',weds:'संग',son:'सुपुत्र',dau:'सुपुत्री',invite:'आपको अपने निकाह की खुशियों में सादर आमंत्रित करते हैं',save:'तारीख़ याद रखें',pull:'तारीख़ देखने के लिए सुनहरी झालर नीचे खींचें',pulldown:'नीचे खींचें',taptxt:'खोलने के लिए छुएँ',fest:'शादी के जश्न',story:'हमारी कहानी',recep:'दावत (डिनर)',loc:'स्थान',dir:'रास्ता देखें',copy:'पता कॉपी करें',copied:'कॉपी हो गया!',cal:'कैलेंडर में जोड़ें',days:'दिन',hrs:'घंटे',min:'मिनट',sec:'सेकंड',tap:'खोलने के लिए किताब को छुएँ',cant:'हम आपके साथ जश्न मनाने के लिए बेताब हैं',dress:'पहनावा',today:'आज वही शुभ दिन है!',song:'हमारा गीत',load:'आपका निमंत्रण तैयार हो रहा है…',pheras:'निकाह',tapmap:'नक्शा खोलें',swipe:'स्वाइप करें'},
- hinglish:{together:'Apne parivaar ke saath',weds:'Weds',son:'Putra',dau:'Putri',invite:'aapko apne Nikah ki khushiyon mein sadar aamantrit karte hain',save:'Date yaad rakhein',pull:'Date dekhne ke liye sunehri jhaalar neeche kheenchein',pulldown:'NEECHE KHEENCHEIN',taptxt:'KHOLNE KE LIYE TAP KAREIN',fest:'Shaadi ke Jashn',story:'Hamari Kahani',recep:'Dawat (Dinner)',loc:'Jagah',dir:'Rasta dekhein',copy:'Address copy karein',copied:'Copy ho gaya!',cal:'Calendar mein jodein',days:'din',hrs:'ghante',min:'min',sec:'sec',tap:'Kholne ke liye book ko tap karein',cant:'Hum aapke saath celebrate karne ke liye bekaraar hain',dress:'Dress code',today:'Aaj hai woh khaas din!',song:'Hamara gaana',load:'Aapka invitation taiyaar ho raha hai…',pheras:'Nikah',tapmap:'Map kholne ke liye tap karein',swipe:'Swipe karein'}
+ en:{together:'Together with their families',weds:'Weds',son:'Son of',dau:'Daughter of',invite:'cordially invite you to the joyous celebration of their Nikah',save:'Save the Date',pull:'Pull the golden tassel down to reveal the date',pulldown:'PULL DOWN',taptxt:'TAP TO OPEN',fest:'Wedding Festivities',story:'Our Story',recep:'Dinner',loc:'Location',dir:'Get directions',copy:'Copy address',copied:'Copied!',cal:'Add to calendar',days:'days',hrs:'hrs',min:'min',sec:'sec',tap:'Tap the book to open',cant:"We can't wait to celebrate with you",dress:'Dress code',today:'Today is the big day!',song:'Our song',load:'Preparing your invitation…',pheras:'Nikah at',tapmap:'Tap to open map',tapplay:'Tap to play',swipe:'Swipe'},
+ hi:{together:'अपने परिवारों के साथ',weds:'संग',son:'सुपुत्र',dau:'सुपुत्री',invite:'आपको अपने निकाह की खुशियों में सादर आमंत्रित करते हैं',save:'तारीख़ याद रखें',pull:'तारीख़ देखने के लिए सुनहरी झालर नीचे खींचें',pulldown:'नीचे खींचें',taptxt:'खोलने के लिए छुएँ',fest:'शादी के जश्न',story:'हमारी कहानी',recep:'दावत (डिनर)',loc:'स्थान',dir:'रास्ता देखें',copy:'पता कॉपी करें',copied:'कॉपी हो गया!',cal:'कैलेंडर में जोड़ें',days:'दिन',hrs:'घंटे',min:'मिनट',sec:'सेकंड',tap:'खोलने के लिए किताब को छुएँ',cant:'हम आपके साथ जश्न मनाने के लिए बेताब हैं',dress:'पहनावा',today:'आज वही शुभ दिन है!',song:'हमारा गीत',load:'आपका निमंत्रण तैयार हो रहा है…',pheras:'निकाह',tapmap:'नक्शा खोलें',tapplay:'गाना सुनने के लिए छुएँ',swipe:'स्वाइप करें'},
+ hinglish:{together:'Apne parivaar ke saath',weds:'Weds',son:'Putra',dau:'Putri',invite:'aapko apne Nikah ki khushiyon mein sadar aamantrit karte hain',save:'Date yaad rakhein',pull:'Date dekhne ke liye sunehri jhaalar neeche kheenchein',pulldown:'NEECHE KHEENCHEIN',taptxt:'KHOLNE KE LIYE TAP KAREIN',fest:'Shaadi ke Jashn',story:'Hamari Kahani',recep:'Dawat (Dinner)',loc:'Jagah',dir:'Rasta dekhein',copy:'Address copy karein',copied:'Copy ho gaya!',cal:'Calendar mein jodein',days:'din',hrs:'ghante',min:'min',sec:'sec',tap:'Kholne ke liye book ko tap karein',cant:'Hum aapke saath celebrate karne ke liye bekaraar hain',dress:'Dress code',today:'Aaj hai woh khaas din!',song:'Hamara gaana',load:'Aapka invitation taiyaar ho raha hai…',pheras:'Nikah',tapmap:'Map kholne ke liye tap karein',tapplay:'Gaana sunne ke liye tap karein',swipe:'Swipe karein'}
 };
 const t=k=>(L[CONFIG.lang]||L.en)[k]||L.en[k];
 const $=s=>document.querySelector(s);
@@ -384,7 +387,7 @@ function medal(size){return `<svg class="medal" style="--ms:${size}px" viewBox="
 const orn='<svg class="orn" viewBox="0 0 120 10"><path d="M0 5H48M72 5H120" stroke="#c9a24b" stroke-width="1"/><path d="M60 0l5 5-5 5-5-5z" fill="#c9a24b"/></svg>';
 const photos=C.photos;
 const fnCards=C.functions.map(f=>`<div class="cd" style="background:linear-gradient(160deg,${f.colors[0]},${f.colors[1]})">
-  <div class="scene"><b>${f.scene[0]}</b><b>${f.scene[1]}</b><span class="ico">${f.icon}</span>${f.song?'<span class="snd" aria-hidden="true"><i></i><i></i><i></i></span>':''}</div>
+  <div class="scene"><b>${f.scene[0]}</b><b>${f.scene[1]}</b><span class="ico">${f.icon}</span>${f.song?'<span class="snd" aria-hidden="true"><i></i><i></i><i></i></span><span class="tapsong" aria-hidden="true">&#9834; '+t('tapplay')+'</span>':''}</div>
   <div class="info"><h3>${f.name}</h3><div class="dt">${f.date} · ${f.time}</div>${f.place?`<div class="pl">${f.place}</div>`:''}
   ${f.dress?`<div class="dress"><span class="sw" style="background:${f.swatch}"></span>${t('dress')}: ${f.dress}</div>`:''}</div></div>`);
 const phs=['#d98ca0','#c9a24b','#8f5a7a','#e0a58f','#b36b7b'];
@@ -621,7 +624,7 @@ function typeIn(el,txt,step){
 function playNames(){const d=typeIn($('#nB'),C.bride,85);setTimeout(()=>typeIn($('#nG'),C.groom,85),d+250)}
 
 /* ---------------- carousel ---------------- */
-function carousel(el,dotsEl,cards,onChange){
+function carousel(el,dotsEl,cards,onChange,onTap){
   el.innerHTML=cards.join('');const els=[...el.children],n=els.length;let idx=0;
   dotsEl.innerHTML=els.map(()=>'<i></i>').join('');const dots=[...dotsEl.children];
   function layout(){els.forEach((c,i)=>{
@@ -632,13 +635,13 @@ function carousel(el,dotsEl,cards,onChange){
   const go=s=>{idx=(idx+s+n)%n;layout();if(onChange)onChange(idx)};
   let sx=null;
   el.addEventListener('pointerdown',e=>{sx=e.clientX});
-  const end=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>35)go(dx<0?1:-1)};
+  const end=e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>35)go(dx<0?1:-1);else if(Math.abs(dx)<10&&onTap&&e.target.closest&&e.target.closest('.cd.active'))onTap(idx)};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',()=>sx=null);
   el.addEventListener('click',e=>{const r=el.getBoundingClientRect();if(sx!=null)return;});
   layout();return{go,get idx(){return idx}};
 }
 
-const car1=carousel($('#car1'),$('#dots1'),fnCards,i=>cardSong(i));
+const car1=carousel($('#car1'),$('#dots1'),fnCards,i=>{festView=true;cardSong(i)},i=>cardTap(i));
 const car2=carousel($('#car2'),$('#dots2'),photoCards);
 
 /* ---------------- Wedding Festivities: every card has its own song ----------------
@@ -664,13 +667,20 @@ function cardSong(i){
   const begin=()=>{if(tok!==faTok)return;fa.src=src;fa.currentTime=0;const p=fa.play();if(p&&p.then)p.then(()=>{if(tok===faTok)faTo(.7,900)}).catch(()=>{if(tok===faTok)songBadges(-1)})};
   if(!fa.paused)faTo(0,300,begin);else begin();
 }
+function cardTap(i){
+  if(!hasCardSongs||allMuted)return;
+  if(!(C.functions[i]&&C.functions[i].song))return;
+  festView=true;
+  if(faIdx===i&&!fa.paused){faStop();return}
+  cardSong(i);
+}
 fa.addEventListener('error',()=>{if(faIdx>=0){songBadges(-1);faIdx=-1;bgResume()}});
 function unlockCardSongs(){            /* iPhones only let an audio element play later if it was started once by a tap */
   if(!hasCardSongs)return;
   try{fa.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';fa.volume=0;const p=fa.play();if(p&&p.then)p.then(()=>fa.pause()).catch(()=>{})}catch(e){}
 }
 if(hasCardSongs){
-  new IntersectionObserver(en=>{const v=en[0].isIntersecting;if(v===festView)return;festView=v;if(v)cardSong(car1.idx);else faStop()},{threshold:.55}).observe($('#s3'));
+  new IntersectionObserver(en=>{const v=en[0].isIntersecting;if(v===festView)return;festView=v;if(!v)faStop()},{threshold:.55}).observe($('#s3'));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!fa.paused)fa.pause()}else if(festView&&!allMuted&&faIdx>=0){fa.play().catch(()=>{})}});
 }
 
