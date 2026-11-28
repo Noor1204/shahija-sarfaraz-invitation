@@ -683,6 +683,8 @@ function unlockCardSongs(){            /* iPhones only let an audio element play
   try{fa.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';faCur='';fa.volume=0;const p=fa.play();if(p&&p.then)p.then(()=>fa.pause()).catch(()=>{})}catch(e){}
 }
 if(hasCardSongs){
+  /* warm the card songs a little before the section is reached, so the first touch/swipe plays at once even on a slow host */
+  new IntersectionObserver((en,ob)=>{if(!en[0].isIntersecting)return;ob.disconnect();(async()=>{for(const f of C.functions){if(!f.song)continue;try{const r=await fetch(f.song);await r.arrayBuffer()}catch(e){}}})()},{rootMargin:'900px 0px'}).observe($('#s3'));
   new IntersectionObserver(en=>{const v=en[0].isIntersecting;if(v===festView)return;festView=v;if(!v)faStop()},{threshold:.55}).observe($('#s3'));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!fa.paused)fa.pause()}else if(festView&&!allMuted&&faIdx>=0){fa.play().catch(()=>{})}});
 }
